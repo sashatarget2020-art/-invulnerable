@@ -1,0 +1,56 @@
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Segoe UI', sans-serif; cursor: default; user-select: none; }
+        body.playing { cursor: none; }
+        
+        /* HUD */
+        #hud { position: absolute; top: 10px; left: 10px; color: white; font-family: monospace; pointer-events: none; z-index: 100; text-shadow: 1px 1px 2px black; }
+        #stats { position: absolute; top: 10px; right: 10px; color: white; text-align: right; font-family: monospace; z-index: 100; text-shadow: 1px 1px 2px black; }
+        #stats > button { display: none; }
+        #quick-upgrades { margin-top: 8px; padding: 8px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,215,0,0.55); border-radius: 6px; color: #fffb8f; line-height: 1.5; }
+        #crosshair { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border: 2px solid rgba(255,255,255,0.8); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 50; }
+        #crosshair.active { border-color: #ff3333; width: 12px; height: 12px; }
+        #hit-marker { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%) scale(0.7); pointer-events: none; z-index: 60; opacity: 0; transition: opacity 0.08s ease, transform 0.08s ease; }
+        #hit-marker::before, #hit-marker::after { content: ""; position: absolute; left: 50%; top: 50%; width: 32px; height: 3px; background: #fffb8f; box-shadow: 0 0 8px #fffb8f; transform-origin: center; }
+        #hit-marker::before { transform: translate(-50%, -50%) rotate(45deg); }
+        #hit-marker::after { transform: translate(-50%, -50%) rotate(-45deg); }
+        #hit-marker.active { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        
+        /* Инвентарь */
+        #inventory { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 100; }
+        .slot { width: 60px; height: 60px; background: rgba(0,0,0,0.7); border: 2px solid #555; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; font-size: 24px; position: relative; }
+        .slot.active { border-color: #00ff00; box-shadow: 0 0 10px #00ff00; }
+        .slot .key { position: absolute; top: 2px; left: 5px; font-size: 10px; color: #aaa; }
+        .slot .name { font-size: 10px; margin-top: 2px; }
+        
+        /* Частицы */
+        .particle { position: absolute; pointer-events: none; border-radius: 50%; z-index: 40; }
+        .coin { position: absolute; width: 20px; height: 20px; background: radial-gradient(circle, #ffd700, #ff8c00); border-radius: 50%; pointer-events: none; z-index: 45; animation: coinFloat 0.5s ease-out forwards; }
+        @keyframes coinFloat { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+        
+        /* Меню */
+        #menu { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(20,20,30,0.95); padding: 30px; border-radius: 15px; border: 2px solid #00ff00; color: white; text-align: center; z-index: 200; display: block; }
+        #menu h1 { margin: 0 0 20px 0; color: #00ff00; }
+        #menu button { margin: 10px; padding: 10px 25px; font-size: 16px; background: #004400; color: #00ff00; border: 1px solid #00ff00; border-radius: 5px; cursor: pointer; font-family: monospace; }
+        #menu button:hover { background: #00ff00; color: #000; }
+        
+        /* Магазин */
+        #shop { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(20,20,30,0.95); padding: 20px; border-radius: 10px; border: 2px solid #ffd700; color: white; z-index: 200; display: none; width: 300px; }
+        #shop h2 { margin: 0 0 15px 0; color: #ffd700; }
+        .shop-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 8px; background: rgba(255,255,255,0.1); border-radius: 5px; }
+        .shop-item button { padding: 5px 15px; background: #004400; color: #00ff00; border: 1px solid #00ff00; border-radius: 3px; cursor: pointer; }
+        .shop-item button:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        /* Чит-меню */
+        #cheat-menu { position: absolute; top: 50px; left: 50px; width: 220px; background: rgba(15,15,15,0.95); border: 1px solid #444; color: #ddd; font-family: monospace; padding: 0; z-index: 1000; display: none; border-radius: 4px; }
+        .menu-header { background: linear-gradient(90deg, #004400, #002200); color: #00ff00; padding: 8px; font-weight: bold; text-align: center; border-bottom: 1px solid #00ff00; font-size: 14px; }
+        .menu-content { padding: 10px; }
+        .menu-category { color: #00ff00; font-size: 12px; border-bottom: 1px solid #333; margin: 5px 0; padding-bottom: 2px; }
+        .menu-item { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; font-size: 13px; }
+        .toggle-switch { position: relative; width: 34px; height: 18px; display: inline-block; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .4s; border-radius: 18px; }
+        .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #00ff00; }
+        input:checked + .slider:before { transform: translateX(16px); }
+        input[type=range] { width: 100%; margin-top: 5px; accent-color: #00ff00; }
+        .load-error { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: #050505; color: #fff; font: 16px/1.5 monospace; text-align: center; z-index: 2000; }
+        .load-error strong { color: #ff5f5f; }
