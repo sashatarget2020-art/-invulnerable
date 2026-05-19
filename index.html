@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио • <!-- STUDENT_NAME -->Юный создатель</title>
+<!--
+СТРУКТУРА ПРОЕКТА (все пути относительные):
+/project
+├── index.html                    ← этот файл
+├── /images
+│   ├── avatar.jpg                ← фото ученика (240×240, круглое)
+│   └── /works
+│       ├── work1.jpg             ← картинки из ИИ
+│       ├── work2.jpg
+│       └── ...
+├── /videos
+│   ├── video1.mp4                ← ваши видео
+│   └── /previews
+│       ├── preview1.jpg          ← обложки для видео (постеры)
+│       └── ...
+└── /presentations
+    └── project.pdf               ← PDF-презентация
+-->
+<style>
+/* ═══════════════════════════════════════════════════════════
+   CSS-ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  /* Палитра: пастельные градиенты */
+  --bg-cream: #FFFBF5;
+  --bg-lavender: #E0E7FF;
+  --bg-peach: #FFE4E1;
+  --bg-mint: #D1FAE5;
+  
+  /* Акцентный цвет */
+  --accent: #7C3AED;
+  --accent-hover: #6D28D9;
+  
+  /* Текст */
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  
+  /* Карточки */
+  --card-radius: 24px;
+  --card-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  --card-shadow-hover: 0 20px 60px rgba(124,58,237,0.15);
+  
+  /* Анимации */
+  --transition: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* Шрифты */
+  --font-stack: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-stack);
+  background: var(--bg-cream);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Плавное появление секций при скролле */
+.section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ТИПОГРАФИКА
+   ═══════════════════════════════════════════════════════════ */
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem); /* 40–64px */
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem); /* 28–40px */
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   КНОПКИ И ССЫЛКИ
+   ═══════════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 4px 14px rgba(124,58,237,0.3);
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124,58,237,0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   КАРТОЧКИ
+   ═══════════════════════════════════════════════════════════ */
+.card {
+  background: white;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ШАПКА (HEADER)
+   ═══════════════════════════════════════════════════════════ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, var(--bg-lavender), var(--bg-peach));
+  padding: 1rem clamp(1rem, 5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+}
+
+header .title-group {
+  text-align: center;
+}
+
+header .subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Навигация */
+nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  padding: 0.5rem 1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: all var(--transition);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ОСНОВНОЙ КОНТЕНТ
+   ═══════════════════════════════════════════════════════════ */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+section {
+  scroll-margin-top: 100px; /* Отступ для якорей при липкой шапке */
+}
+
+/* ═══════════════════════════════════════════════════════════
+   СЕКЦИЯ «ОБО МНЕ»
+   ═══════════════════════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.avatar {
+  width: clamp(180px, 30vw, 240px);
+  height: clamp(180px, 30vw, 240px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: var(--card-shadow);
+  display: block;
+  margin: 0 auto;
+  transition: transform var(--transition);
+}
+
+.avatar:hover {
+  transform: scale(1.03);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   КАРУСЕЛЬ (общие стили)
+   ═══════════════════════════════════════════════════════════ */
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 1rem 0.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.carousel-item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  width: clamp(200px, 40vw, 280px);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: transform var(--transition);
+  background: white;
+}
+
+.carousel-item:hover {
+  transform: scale(1.05);
+}
+
+.carousel-item img {
+  width: 100%;
+  height: clamp(150px, 30vw, 200px);
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-item .caption {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Кнопки карусели */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  z-index: 10;
+  box-shadow: var(--card-shadow);
+}
+
+.carousel-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.carousel-btn.prev { left: -10px; }
+.carousel-btn.next { right: -10px; }
+
+@media (max-width: 767px) {
+  .carousel-btn { display: none; } /* На мобильном скроллим пальцем */
+}
+
+/* Видео-превью: иконка play поверх */
+.video-preview {
+  position: relative;
+}
+
+.video-preview .play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(124,58,237,0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  transition: transform var(--transition);
+}
+
+.carousel-item:hover .play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   МОДАЛКИ (LIGHTBOX)
+   ═══════════════════════════════════════════════════════════ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: white;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform var(--transition);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+}
+
+.modal.active .modal-content {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  z-index: 10;
+}
+
+.modal-close:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* Картинка в модалке */
+.modal-image {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* Видео в модалке */
+.modal-video {
+  width: clamp(300px, 80vw, 900px);
+  max-height: 80vh;
+  display: block;
+  background: black;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ПРЕЗЕНТАЦИЯ И ПРОЕКТЫ (embed/iframe)
+   ═══════════════════════════════════════════════════════════ */
+.embed-container {
+  position: relative;
+  width: 100%;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  background: white;
+}
+
+.embed-container embed,
+.embed-container iframe {
+  width: 100%;
+  border: none;
+  display: block;
+}
+
+.embed-container.pdf { height: clamp(400px, 60vh, 600px); }
+.embed-container.project { height: clamp(400px, 70vh, 700px); }
+
+.embed-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ПОДВАЛ (FOOTER)
+   ═══════════════════════════════════════════════════════════ */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, var(--bg-mint), var(--bg-lavender));
+  margin-top: 2rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   АДАПТИВНОСТЬ
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  header {
+    padding: 0.75rem 1rem;
+  }
+  
+  nav {
+    gap: 0.25rem;
+  }
+  
+  nav a {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .carousel-btn {
+    display: none; /* Скрываем кнопки на мобильном */
+  }
+  
+  .embed-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Уважение prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .card:hover,
+  .carousel-item:hover,
+  .btn:hover {
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ШАПКА САЙТА
+     ═══════════════════════════════════════════════════════════ -->
+<header>
+  <div class="title-group">
+    <!-- STUDENT_NAME: замените на ваше имя -->
+    <h1><!-- STUDENT_NAME -->неуязвимый </h1>
+    <p class="subtitle">✨ Юный создатель и поглатитель цифрового контента ✨</p>
+  </div>
+  
+  <nav aria-label="Основная навигация">
+    <a href="#about" data-section="about">👋 Обо мне</a>
+    <a href="#images" data-section="images">🎨 Картинки</a>
+    <a href="#videos" data-section="videos">🎬 Видео</a>
+    <a href="#presentation" data-section="presentation">📊 Презентация</a>
+    <a href="#projects" data-section="projects">🌐 Проекты</a>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ОСНОВНОЙ КОНТЕНТ
+     ═══════════════════════════════════════════════════════════ -->
+<main>
+
+  <!-- ═════════════════════════════════════════════════════════
+       СЕКЦИЯ «ОБО МНЕ»
+       ═════════════════════════════════════════════════════════ -->
+  <section id="about" class="section">
+    <h2>👋 Обо мне</h2>
+    
+    <div class="about-grid">
+      <!-- AVATAR_PLACEHOLDER: замените путь на ваше фото (240×240, круглое) -->
+      <!-- Рекомендуемый формат: JPG или PNG, размер до 500 КБ -->
+      <img 
+        src="images/avatar.jpg" 
+        alt="Фото ученика" 
+        class="avatar"
+        loading="lazy"
+      >
+      
+      <div class="card">
+        <!-- ABOUT_TEXT_PLACEHOLDER: напишите 3–4 предложения о себе -->
+        <!-- Пример: "Привет! Меня зовут ..., мне ... лет. Я люблю создавать ..." -->
+        <p>
+          Привет! 👋 Меня зовут <!-- ИМЯ -->неуязвимый, мне 9 лет. 
+          Я обожаю придумывать новые идеи и превращать их в картинки, 
+          видео и презентации с помощью искусственного интеллекта.
+        </p>
+        <p>
+          Мои любимые инструменты: нейросети для рисования, 
+          простые видеоредакторы и конструкторы презентаций. 
+          Здесь я делюсь своими лучшими работами! 🎨✨
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════════════════════
+       СЕКЦИЯ «МОИ КАРТИНКИ» 🎨
+       ═════════════════════════════════════════════════════════ -->
+  <section id="images" class="section">
+    <h2>🎨 Мои картинки</h2>
+    <p>Я создаю картинки в ИИ и люблю придумывать новые идеи</p>
+    
+    <div class="carousel">
+      <button class="carousel-btn prev" aria-label="Предыдущая картинка" type="button">◀</button>
+      
+      <div class="carousel-track" id="imagesTrack" role="list">
+        <!-- IMAGES_CAROUSEL_ITEMS: добавьте все ваши работы из папки images/works/ -->
+        <!-- Каждая картинка: <img> с alt-описанием -->
+        
+        <!-- Пример 1 -->
+        <div class="carousel-item" role="listitem" tabindex="0" data-image="images/works/work1.jpg">
+          <img 
+            src="images/works/work1.png" 
+            alt="" 
+            loading="lazy"
+          >
+          <div class="caption">🚀 Космический кот</div>
+        </div>
+        
+        <!-- Пример 2 -->
+        <div class="carousel-item" role="listitem" tabindex="0" data-image="images/works/work2.jpg">
+          <img 
+            src="images/works/work2.png" 
+            alt="" 
+            loading="lazy"
+          >
+          <div class="caption"</div>
+        </div>
+        
+        <!-- Пример 3 -->
+        <div class="carousel-item" role="listitem" tabindex="0" data-image="images/works/work3.jpg">
+          <img 
+            src="images/works/work3.png" 
+            alt="Робот-художник за мольбертом" 
+            loading="lazy"
+          >
+          <div class="caption">🤖 Робот-художник</div>
+        </div>
+        
+        <!-- Пример 4 -->
+        <div class="carousel-item" role="listitem" tabindex="0" data-image="images/works/work4.jpg">
+          <img 
+            src="images/works/work4.jpg" 
+            alt="Подводный город будущего" 
+            loading="lazy"
+          >
+          <div class="caption">🌊 Город под водой</div>
+        </div>
+        
+        <!-- Добавьте ещё карточек по аналогии -->
+      </div>
+      
+      <button class="carousel-btn next" aria-label="Следующая картинка" type="button">▶</button>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════════════════════
+       СЕКЦИЯ «МОИ ВИДЕО» 🎬
+       ═════════════════════════════════════════════════════════ -->
+  <section id="videos" class="section">
+    <h2>🎬 Мои видео</h2>
+    <p>Я создаю короткие ролики, монтирую их и добавляю эффекты</p>
+    
+    <div class="carousel">
+      <button class="carousel-btn prev" aria-label="Предыдущее видео" type="button">◀</button>
+      
+      <div class="carousel-track" id="videosTrack" role="list">
+        <!-- VIDEO_ITEMS: видео в videos/, превью в videos/previews/ -->
+        <!-- data-video: путь к MP4-файлу, img: путь к превью -->
+        
+        <!-- Пример 1 -->
+        <div 
+          class="carousel-item video-preview" 
+          role="listitem" 
+          tabindex="0"
+          data-video="videos/video1.mp4"
+        >
+          <img 
+            src="videos/previews/preview1.jpg" 
+            alt="Превью: анимация звёзд" 
+            loading="lazy"
+          >
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <div class="caption">✨ Анимация звёзд</div>
+        </div>
+        
+        <!-- Пример 2 -->
+        <div 
+          class="carousel-item video-preview" 
+          role="listitem" 
+          tabindex="0"
+          data-video="videos/video2.mp4"
+        >
+          <img 
+            src="videos/previews/preview2.jpg" 
+            alt="Превью: танцующий робот" 
+            loading="lazy"
+          >
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <div class="caption">🤖 Танцующий робот</div>
+        </div>
+        
+        <!-- Пример 3 -->
+        <div 
+          class="carousel-item video-preview" 
+          role="listitem" 
+          tabindex="0"
+          data-video="videos/video3.mp4"
+        >
+          <img 
+            src="videos/previews/preview3.jpg" 
+            alt="Превью: таймлапс заката" 
+            loading="lazy"
+          >
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <div class="caption">🌅 Таймлапс заката</div>
+        </div>
+        
+        <!-- Добавьте ещё видео по аналогии -->
+      </div>
+      
+      <button class="carousel-btn next" aria-label="Следующее видео" type="button">▶</button>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════════════════════
+       СЕКЦИЯ «МОЯ ПРЕЗЕНТАЦИЯ» 📊
+       ═════════════════════════════════════════════════════════ -->
+  <section id="presentation" class="section">
+    <h2>📊 Моя презентация</h2>
+    <p>Эта презентация — мой проект. Я сделал(а) оформление, картинки и структуру</p>
+    
+    <div class="embed-container pdf">
+      <!-- PRESENTATION_PLACEHOLDER: замените на путь к вашему PDF -->
+      <!-- Файл должен лежать в папке presentations/ -->
+      <embed 
+        src="presentations/project.pdf" 
+        type="application/pdf"
+        title="Презентация проекта"
+      >
+    </div>
+    
+    <div class="embed-actions">
+      <!-- Кнопка скачивания: замените href на путь к вашему файлу -->
+      <a 
+        href="presentations/project.pdf" 
+        class="btn" 
+        download
+        target="_blank"
+      >
+        📥 Скачать PDF
+      </a>
+      <a 
+        href="presentations/project.pdf" 
+        class="btn btn-outline" 
+        target="_blank"
+      >
+        🔗 Открыть в новой вкладке
+      </a>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════════════════════
+       СЕКЦИЯ «МОИ ПРОЕКТЫ» 🌐
+       ═════════════════════════════════════════════════════════ -->
+  <section id="projects" class="section">
+    <h2>🌐 Мои проекты</h2>
+    <p>Здесь можно посмотреть сайты, которые я делал(а) раньше</p>
+    
+    <div class="embed-container project">
+      <!-- PROJECT_IFRAME_PLACEHOLDER: вставьте URL вашего сайта -->
+      <!-- Если сайт локальный, укажите относительный путь, например: projects/site1/index.html -->
+      <iframe 
+        src="game1.html" 
+        title="Мой проект"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </div>
+    
+    <div class="embed-actions">
+      <!-- Кнопка: замените href на URL вашего проекта -->
+      <a 
+        href="game1.html" 
+        class="btn" 
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        🚀 Открыть в новой вкладке
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ПОДВАЛ
+     ═══════════════════════════════════════════════════════════ -->
+<footer>
+  <!-- FOOTER_TEXT: имя ученика подставится автоматически -->
+  <p>© 2025 <!-- STUDENT_NAME -->Анна. Этот сайт-портфолио создан мной для демонстрации работ. ✨</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     МОДАЛКА ДЛЯ КАРТИНОК (LIGHTBOX)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Просмотр картинки">
+  <button class="modal-close" aria-label="Закрыть" type="button">✕</button>
+  <div class="modal-content">
+    <img src="" alt="" class="modal-image" id="modalImage">
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     МОДАЛКА ДЛЯ ВИДЕО
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Просмотр видео">
+  <button class="modal-close" aria-label="Закрыть" type="button">✕</button>
+  <div class="modal-content">
+    <video class="modal-video" id="modalVideo" controls playsinline></video>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     JAVASCRIPT: ВСЯ ЛОГИКА САЙТА
+     ═══════════════════════════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ═══════════════════════════════════════════════════════════
+     ПОЛЕЗНЫЕ ФУНКЦИИ
+     ═══════════════════════════════════════════════════════════ */
+  
+  // Получить элемент по селектору
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  // Проверка на мобильное устройство
+  const isMobile = () => window.innerWidth <= 767;
+
+  /* ═══════════════════════════════════════════════════════════
+     ПОЯВЛЕНИЕ СЕКЦИЙ ПРИ СКРОЛЛЕ (IntersectionObserver)
+     ═══════════════════════════════════════════════════════════ */
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.1
+  };
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        sectionObserver.unobserve(entry.target); // Анимация только один раз
+      }
+    });
+  }, observerOptions);
+
+  $$('.section').forEach(section => {
+    sectionObserver.observe(section);
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     ПОДСВЕТКА АКТИВНОГО ПУНКТА МЕНЮ ПРИ СКРОЛЛЕ
+     ═══════════════════════════════════════════════════════════ */
+  const navLinks = $$('nav a');
+  const sections = $$('.section');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.section === id);
+        });
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(section => navObserver.observe(section));
+
+  /* ═══════════════════════════════════════════════════════════
+     КАРУСЕЛИ: ПРОКРУТКА ПО КНОПКАМ
+     ═══════════════════════════════════════════════════════════ */
+  function setupCarousel(trackId, prevBtn, nextBtn) {
+    const track = $(trackId);
+    if (!track) return;
+
+    const scrollAmount = track.clientWidth * 0.8;
+
+    $(prevBtn)?.addEventListener('click', () => {
+      track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+
+    $(nextBtn)?.addEventListener('click', () => {
+      track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    // Поддержка клавиатуры: стрелки при фокусе на элементе
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        track.scrollBy({ left: -100, behavior: 'smooth' });
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        track.scrollBy({ left: 100, behavior: 'smooth' });
+      }
+    });
+  }
+
+  setupCarousel('#imagesTrack', '.carousel-btn.prev', '.carousel-btn.next');
+  setupCarousel('#videosTrack', '.carousel-btn.prev', '.carousel-btn.next');
+
+  /* ═══════════════════════════════════════════════════════════
+     МОДАЛКА ДЛЯ КАРТИНОК (LIGHTBOX)
+     ═══════════════════════════════════════════════════════════ */
+  const imageModal = $('#imageModal');
+  const modalImage = $('#modalImage');
+  let lastFocusedElement = null;
+
+  function openImageModal(src, alt) {
+    lastFocusedElement = document.activeElement;
+    modalImage.src = src;
+    modalImage.alt = alt;
+    imageModal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Блокируем прокрутку фона
+    $('#imageModal .modal-close').focus();
+  }
+
+  function closeImageModal() {
+    imageModal.classList.remove('active');
+    document.body.style.overflow = '';
+    modalImage.src = '';
+    if (lastFocusedElement && lastFocusedElement.focus) {
+      lastFocusedElement.focus();
+    }
+  }
+
+  // Открытие по клику на картинку в карусели
+  $('#imagesTrack')?.addEventListener('click', (e) => {
+    const item = e.target.closest('.carousel-item');
+    if (!item) return;
+    const src = item.dataset.image;
+    const alt = item.querySelector('img')?.alt || 'Работа ученика';
+    if (src) openImageModal(src, alt);
+  });
+
+  // Поддержка Enter на карточке
+  $('#imagesTrack')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const item = e.target.closest('.carousel-item');
+      if (item) {
+        e.preventDefault();
+        const src = item.dataset.image;
+        const alt = item.querySelector('img')?.alt || 'Работа ученика';
+        if (src) openImageModal(src, alt);
+      }
+    }
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     МОДАЛКА ДЛЯ ВИДЕО
+     ═══════════════════════════════════════════════════════════ */
+  const videoModal = $('#videoModal');
+  const modalVideo = $('#modalVideo');
+
+  function openVideoModal(src) {
+    lastFocusedElement = document.activeElement;
+    modalVideo.src = src;
+    videoModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    // Автоплей после загрузки метаданных
+    modalVideo.addEventListener('loadeddata', () => {
+      modalVideo.play().catch(() => {}); // Игнорируем ошибки автоплея
+    }, { once: true });
+    $('#videoModal .modal-close').focus();
+  }
+
+  function closeVideoModal() {
+    videoModal.classList.remove('active');
+    modalVideo.pause();
+    modalVideo.currentTime = 0; // Сбрасываем на начало
+    modalVideo.src = ''; // Освобождаем память
+    document.body.style.overflow = '';
+    if (lastFocusedElement && lastFocusedElement.focus) {
+      lastFocusedElement.focus();
+    }
+  }
+
+  // Открытие по клику на превью видео
+  $('#videosTrack')?.addEventListener('click', (e) => {
+    const item = e.target.closest('.carousel-item');
+    if (!item) return;
+    const src = item.dataset.video;
+    if (src) openVideoModal(src);
+  });
+
+  // Поддержка Enter на карточке видео
+  $('#videosTrack')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const item = e.target.closest('.carousel-item');
+      if (item) {
+        e.preventDefault();
+        const src = item.dataset.video;
+        if (src) openVideoModal(src);
+      }
+    }
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     ОБЩИЕ ОБРАБОТЧИКИ ДЛЯ МОДАЛОК
+     ═══════════════════════════════════════════════════════════ */
+  
+  // Закрытие по клику на фон (overlay)
+  [imageModal, videoModal].forEach(modal => {
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        if (modal === imageModal) closeImageModal();
+        else closeVideoModal();
+      }
+    });
+  });
+
+  // Закрытие по кнопке ✕
+  $('#imageModal .modal-close')?.addEventListener('click', closeImageModal);
+  $('#videoModal .modal-close')?.addEventListener('click', closeVideoModal);
+
+  // Закрытие по клавише Esc
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (imageModal.classList.contains('active')) closeImageModal();
+      if (videoModal.classList.contains('active')) closeVideoModal();
+    }
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     ИНИЦИАЛИЗАЦИЯ: показываем первую секцию сразу
+     ═══════════════════════════════════════════════════════════ */
+  // Первая секция видна сразу, остальные появятся при скролле
+  $('.section')?.classList.add('visible');
+
+  /* ═══════════════════════════════════════════════════════════
+     ПЛАВНЫЙ СКРОЛЛ ДЛЯ ЯКОРЕЙ (резерв для старых браузеров)
+     ═══════════════════════════════════════════════════════════ */
+  $$('nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href?.startsWith('#')) {
+        e.preventDefault();
+        const target = $(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Убираем фокус с ссылки после клика (для мобильных)
+          link.blur();
+        }
+      }
+    });
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     ПОДДЕРЖКА КЛАВИШ НА КАРТОЧКАХ (доступность)
+     ═══════════════════════════════════════════════════════════ */
+  // Делаем карточки фокусируемыми и реагируем на Enter/Space
+  $$('.carousel-item').forEach(item => {
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', item.querySelector('.caption')?.textContent || 'Открыть');
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     ЛЕНИВАЯ ЗАГРУЗКА: добавляем loading="lazy" динамически
+     (для браузеров, которые не поддерживают атрибут)
+     ═══════════════════════════════════════════════════════════ */
+  if ('loading' in HTMLImageElement.prototype) {
+    // Браузер поддерживает native lazy loading — всё ок
+  } else {
+    // Простой фоллбэк: загружаем картинки только когда они в области видимости
+    const lazyImages = $$('img[loading="lazy"]');
+    const imgObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          img.src = img.dataset.src || img.src;
+          imgObserver.unobserve(img);
+        }
+      });
+    });
+    lazyImages.forEach(img => imgObserver.observe(img));
+  }
+
+})();
+</script>
+</body>
+</html>
